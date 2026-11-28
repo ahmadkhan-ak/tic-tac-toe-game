@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+  <title>Tic-tac-toe game</title>
+  <meta name="description" content="Classic Tic Tac Toe game. Play X vs O on a 3×3 grid. Fun for all ages!" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="navbar"></div>
+  <main>
+    <h1>Tik Tak Toe</h1>
+    <div class="msg-container hide">
+      <div class="popup">
+        <p id="msg">Winner</p>
+        <button id="new-game">New Game</button>
+      </div>
+    </div>
+    <div class="container">
+      <div class="game">
+        <button class="box box1"></button>
+        <button class="box box2"></button>
+        <button class="box box3"></button>
+        <button class="box box4"></button>
+        <button class="box box5"></button>
+        <button class="box box6"></button>
+        <button class="box box7"></button>
+        <button class="box box8"></button>
+        <button class="box box9"></button>
+        <button id="reset-btn">Reset Game</button>
+      </div>
+    </div>
+
+  </main>
+  <footer class="footer">
+    <p id="top-p">© 2026 Tic-tac-toe game. All rights reserved.</p>
+    <p id="bottom-p">Classic X vs O game on a 3×3 grid.</p>
+  </footer>
+</body>
+<script src="script.js"></script>
+</html>
