@@ -6,6 +6,36 @@ let msg = document.querySelector("#msg");
 let winSound = new Audio("win.mp3");
 let drawSound = new Audio("draw.mp3");
 let clickSound = new Audio("button.mp3");
+const themeToggle = document.querySelector("#theme-toggle");
+const themeIcon = themeToggle.querySelector(".theme-icon");
+const themeLabel = themeToggle.querySelector(".theme-label");
+
+const applyTheme = (theme) => {
+  document.documentElement.dataset.theme = theme;
+  const isDark = theme === "dark";
+  themeIcon.textContent = isDark ? "☀" : "☾";
+  themeLabel.textContent = isDark ? "Light mode" : "Dark mode";
+  themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
+  themeToggle.setAttribute("aria-pressed", String(!isDark));
+};
+
+let savedTheme = "dark";
+try {
+  savedTheme = localStorage.getItem("tic-tac-toe-theme") || "dark";
+} catch (_) {
+  // Keep the game usable when browser storage is unavailable.
+}
+applyTheme(savedTheme === "light" ? "light" : "dark");
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(nextTheme);
+  try {
+    localStorage.setItem("tic-tac-toe-theme", nextTheme);
+  } catch (_) {
+    // The theme still changes for this page session.
+  }
+});
 let count = 0;
 let turn0 = true; // playerX, Player 0
 const winpatterns = [
