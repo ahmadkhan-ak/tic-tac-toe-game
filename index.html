@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="eng">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,19 +9,17 @@
   <meta http-equiv="X-Frame-Options" content="DENY" />
   <title>Tic-tac-toe game</title>
   <meta name="description" content="Classic Tic Tac Toe game. Play X vs O on a 3×3 grid. Fun for all ages!" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
-  <header class="navbar">
-    <a class="brand" href="#" aria-label="Tic Tac Toe home"><span class="brand-mark">T<span>.</span></span><span>PLAY<span class="brand-muted">ROOM</span></span></a>
+  <div class="navbar">
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
-      <span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Light mode</span>
+      <span class="theme-icon" aria-hidden="true">☀</span>
+      <span class="theme-label">Light theme</span>
     </button>
-  </header>
+  </div>
   <main>
-    <p class="eyebrow">THE CLASSIC GAME</p>
-    <h1>Tic Tac Toe</h1>
-    <p class="intro">A little friendly competition starts here.</p>
+    <h1>Tik Tak Toe</h1>
     <div class="msg-container hide">
       <div class="popup">
         <p id="msg">Winner</p>
@@ -30,15 +28,15 @@
     </div>
     <div class="container">
       <div class="game">
-        <button class="box box1" aria-label="Top left" type="button"></button>
-        <button class="box box2" aria-label="Top center" type="button"></button>
-        <button class="box box3" aria-label="Top right" type="button"></button>
-        <button class="box box4" aria-label="Middle left" type="button"></button>
-        <button class="box box5" aria-label="Center" type="button"></button>
-        <button class="box box6" aria-label="Middle right" type="button"></button>
-        <button class="box box7" aria-label="Bottom left" type="button"></button>
-        <button class="box box8" aria-label="Bottom center" type="button"></button>
-        <button class="box box9" aria-label="Bottom right" type="button"></button>
+        <button class="box box1"></button>
+        <button class="box box2"></button>
+        <button class="box box3"></button>
+        <button class="box box4"></button>
+        <button class="box box5"></button>
+        <button class="box box6"></button>
+        <button class="box box7"></button>
+        <button class="box box8"></button>
+        <button class="box box9"></button>
         <button id="reset-btn">Reset Game</button>
       </div>
     </div>
@@ -49,5 +47,5 @@
     <p id="bottom-p">Classic X vs O game on a 3×3 grid.</p>
   </footer>
 </body>
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </html>

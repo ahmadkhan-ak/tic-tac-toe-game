@@ -10,32 +10,33 @@ const themeToggle = document.querySelector("#theme-toggle");
 const themeIcon = themeToggle.querySelector(".theme-icon");
 const themeLabel = themeToggle.querySelector(".theme-label");
 
-const applyTheme = (theme) => {
-  document.documentElement.dataset.theme = theme;
-  const isDark = theme === "dark";
-  themeIcon.textContent = isDark ? "☀" : "☾";
-  themeLabel.textContent = isDark ? "Light mode" : "Dark mode";
-  themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
-  themeToggle.setAttribute("aria-pressed", String(!isDark));
+const setTheme = (theme) => {
+  const isLight = theme === "light";
+  document.body.classList.toggle("light-theme", isLight);
+  themeIcon.textContent = isLight ? "☾" : "☀";
+  themeLabel.textContent = isLight ? "Dark theme" : "Light theme";
+  themeToggle.setAttribute("aria-label", `Switch to ${isLight ? "dark" : "light"} theme`);
+  themeToggle.setAttribute("aria-pressed", String(isLight));
 };
 
 let savedTheme = "dark";
 try {
   savedTheme = localStorage.getItem("tic-tac-toe-theme") || "dark";
 } catch (_) {
-  // Keep the game usable when browser storage is unavailable.
+  // The theme toggle still works if browser storage is disabled.
 }
-applyTheme(savedTheme === "light" ? "light" : "dark");
+setTheme(savedTheme === "light" ? "light" : "dark");
 
 themeToggle.addEventListener("click", () => {
-  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  applyTheme(nextTheme);
+  const nextTheme = document.body.classList.contains("light-theme") ? "dark" : "light";
+  setTheme(nextTheme);
   try {
     localStorage.setItem("tic-tac-toe-theme", nextTheme);
   } catch (_) {
-    // The theme still changes for this page session.
+    // Keep the selected theme for the current page session.
   }
 });
+
 let count = 0;
 let turn0 = true; // playerX, Player 0
 const winpatterns = [
